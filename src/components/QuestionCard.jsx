@@ -5,21 +5,43 @@ import styles from "./Quiz.module.css";
 
 export default function QuestionCard({ questionData, onAnswer, onContinue }) {
   const [isAnimating, setIsAnimating] = useState(false);
+  
+  // State for multi-select and inputs
+  const [multiSelection, setMultiSelection] = useState([]);
+  const [inputValue, setInputValue] = useState("");
 
-  // Trigger smooth transition animation when question changes
+  // Reset internal states and trigger smooth transition when question changes
   useEffect(() => {
     setIsAnimating(true);
-    const timer = setTimeout(() => setIsAnimating(false), 500);
+    setMultiSelection([]);
+    setInputValue("");
+    const timer = setTimeout(() => setIsAnimating(false), 400);
     return () => clearTimeout(timer);
   }, [questionData.id]);
 
-  const handleSelect = (answerId) => {
+  const handleSingleSelect = (answerId) => {
     onAnswer(questionData.id, answerId);
+  };
+
+  const handleMultiSelectToggle = (answerId) => {
+    setMultiSelection(prev => 
+      prev.includes(answerId) 
+        ? prev.filter(id => id !== answerId) 
+        : [...prev, answerId]
+    );
+  };
+
+  const submitMultiOrInput = () => {
+    if (questionData.type === "multi" && multiSelection.length > 0) {
+      onAnswer(questionData.id, multiSelection);
+    } else if (questionData.type === "input" && inputValue.trim() !== "") {
+      onAnswer(questionData.id, inputValue);
+    }
   };
 
   const animationClass = isAnimating ? "animate-fade-in" : "";
 
-  // Render Interstitial / Social Proof screen
+  // 1. Interstitial / Social Proof screen
   if (questionData.type === "interstitial") {
     return (
       <div className={`${styles.questionWrapper} ${animationClass}`}>
@@ -34,7 +56,7 @@ export default function QuestionCard({ questionData, onAnswer, onContinue }) {
     );
   }
 
-  // Render Form Questions
+  // 2. Form Questions
   return (
     <div className={`${styles.questionWrapper} ${animationClass}`}>
       <h2 className={styles.questionTitle}>{questionData.question}</h2>
@@ -45,7 +67,7 @@ export default function QuestionCard({ questionData, onAnswer, onContinue }) {
             <button
               key={opt.id}
               className={styles.optionButton}
-              onClick={() => handleSelect(opt.id)}
+              onClick={() => handleSingleSelect(opt.id)}
             >
               {opt.icon && <span className={styles.optionIcon}>{opt.icon}</span>}
               <span>{opt.text}</span>
@@ -60,12 +82,60 @@ export default function QuestionCard({ questionData, onAnswer, onContinue }) {
             <div
               key={opt.id}
               className={styles.likertOption}
-              onClick={() => handleSelect(opt.id)}
+              onClick={() => handleSingleSelect(opt.id)}
             >
               <div className={styles.likertCircle}>{idx + 1}</div>
               <span className={styles.likertText}>{opt.text}</span>
             </div>
           ))}
+        </div>
+      )}
+
+      {questionData.type === "multi" && (
+        <div className={styles.optionsGrid}>
+          {questionData.options.map((opt) => {
+            const isSelected = multiSelection.includes(opt.id);
+            return (
+              <button
+                key={opt.id}
+                className={`${styles.optionButton} ${isSelected ? styles.selected : ""}`}
+                onClick={() => handleMultiSelectToggle(opt.id)}
+              >
+                <span>{opt.text}</span>
+              </button>
+            );
+          })}
+          <button 
+            className={styles.primaryButton} 
+            style={{ marginTop: '20px', opacity: multiSelection.length > 0 ? 1 : 0.5 }}
+            onClick={submitMultiOrInput}
+            disabled={multiSelection.length === 0}
+          >
+            Continuar
+          </button>
+        </div>
+      )}
+
+      {questionData.type === "input" && (
+        <div className={styles.optionsGrid}>
+          {questionData.description && (
+            <p className={styles.inputDescription}>{questionData.description}</p>
+          )}
+          <input 
+            type={questionData.inputType || "text"}
+            className={styles.inputField}
+            placeholder={questionData.placeholder}
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+          />
+          <button 
+            className={styles.primaryButton} 
+            style={{ opacity: inputValue.trim() !== "" ? 1 : 0.5 }}
+            onClick={submitMultiOrInput}
+            disabled={inputValue.trim() === ""}
+          >
+            {questionData.buttonText || "Continuar"}
+          </button>
         </div>
       )}
     </div>

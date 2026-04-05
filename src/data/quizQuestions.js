@@ -1,103 +1,23 @@
 export const quizQuestions = [
-  {
-    id: 1,
-    type: "single",
-    isCounted: true,
-    question: "¿Con qué género te identificas?",
-    options: [
-      { id: "mujer", text: "Mujer", icon: "👩" },
-      { id: "hombre", text: "Hombre", icon: "👨" },
-      { id: "otro", text: "Otro", icon: "🌈" }
-    ]
-  },
-  {
-    id: 2,
-    type: "single",
-    isCounted: false, // The age question isn't numbered in the UI usually
-    question: "¿Cuál es tu edad actual?",
-    options: [
-      { id: "18-24", text: "18-24" },
-      { id: "25-34", text: "25-34" },
-      { id: "35-44", text: "35-44" },
-      { id: "45+", text: "45 o más" }
-    ]
-  },
-  {
-    id: "sp1",
-    type: "interstitial",
-    isCounted: false,
-    title: "¡No estás solo!",
-    text: "Más de 2.500.000 de personas han elegido Liven para transformar su bienestar y claridad mental.",
-    buttonText: "Continuar"
-  },
-  {
-    id: 3,
-    type: "likert",
-    isCounted: true,
-    question: "A menudo me siento sin energía o con cansancio físico evidente.",
-    options: [
-      { id: "1", text: "Totalmente en desacuerdo" },
-      { id: "2", text: "En desacuerdo" },
-      { id: "3", text: "Neutral" },
-      { id: "4", text: "De acuerdo" },
-      { id: "5", text: "Totalmente de acuerdo" }
-    ]
-  },
-  {
-    id: 4,
-    type: "likert",
-    isCounted: true,
-    question: "Suelo procrastinar mis responsabilidades importantes hasta el último minuto.",
-    options: [
-      { id: "1", text: "Totalmente en desacuerdo" },
-      { id: "2", text: "En desacuerdo" },
-      { id: "3", text: "Neutral" },
-      { id: "4", text: "De acuerdo" },
-      { id: "5", text: "Totalmente de acuerdo" }
-    ]
-  },
-  {
-    id: 5,
-    type: "likert",
-    isCounted: true,
-    question: "Me distraigo fácilmente, incluso cuando intento enfocarme en una sola tarea.",
-    options: [
-      { id: "1", text: "Totalmente en desacuerdo" },
-      { id: "2", text: "En desacuerdo" },
-      { id: "3", text: "Neutral" },
-      { id: "4", text: "De acuerdo" },
-      { id: "5", text: "Totalmente de acuerdo" }
-    ]
-  },
-  {
-    id: "sp2",
-    type: "interstitial",
-    isCounted: false,
-    title: "Vamos por buen camino",
-    text: "Tus respuestas nos están ayudando a crear el plan perfecto adaptado a tus necesidades cognitivas.",
-    buttonText: "Siguiente"
-  },
-  {
-    id: 6,
-    type: "single",
-    isCounted: true,
-    question: "¿Alguna vez has tenido dificultades para aceptar halagos porque no creías que fueran ciertos?",
-    options: [
-      { id: "siempre", text: "Casi siempre" },
-      { id: "depende", text: "Depende" },
-      { id: "nunca", text: "Para nada" },
-      { id: "nose", text: "No sé" }
-    ]
-  },
-  {
-    id: 7,
-    type: "single",
-    isCounted: true,
-    question: "Tiendo a sentir inseguridad al hablar con los demás.",
-    options: [
-      { id: "si", text: "Sí", icon: "✓" },
-      { id: "no", text: "No", icon: "✕" },
-      { id: "nose", text: "No sé", icon: "?" }
-    ]
-  }
+  { id: "q1", type: "single", isCounted: false, question: "¿Con qué género te identificas?", options: [{ id: "m", text: "Hombre", icon: "👨" }, { id: "f", text: "Mujer", icon: "👩" }, { id: "o", text: "Otro", icon: "🌈" }] },
+  { id: "q2", type: "single", isCounted: false, question: "¿Cuál es tu edad actual?", options: [{ id: "1", text: "18-24" }, { id: "2", text: "25-34" }, { id: "3", text: "35-44" }, { id: "4", text: "45-54" }, { id: "5", text: "55+" }] },
+  { id: "sp1", type: "interstitial", isCounted: false, title: "¡No estás solo!", text: "Más de 2.500.000 de personas han elegido Liven para transformar su bienestar mental.", buttonText: "Continuar" },
+  { id: "q3", type: "single", isCounted: true, question: "¿Con qué frecuencia sientes cansancio o baja energía?", options: [{ id: "1", text: "A menudo" }, { id: "2", text: "A veces" }, { id: "3", text: "Rara vez" }] },
+  { id: "q4", type: "single", isCounted: true, question: "¿Suele dejar las cosas para última hora?", options: [{ id: "1", text: "A menudo" }, { id: "2", text: "A veces" }, { id: "3", text: "Nunca" }] },
+  { id: "q5", type: "single", isCounted: true, question: "¿Te distraes con facilidad?", options: [{ id: "1", text: "Me distraigo fácilmente" }, { id: "2", text: "A veces pierdo la concentración" }, { id: "3", text: "Muy bien" }] },
+  { id: "q6", type: "single", isCounted: true, question: "¿Con qué frecuencia te sientes preocupado o abrumado?", options: [{ id: "1", text: "A menudo" }, { id: "2", text: "A veces" }, { id: "3", text: "Rara vez" }] },
+  { id: "q7", type: "single", isCounted: true, question: "¿Te has sentido en armonía contigo mismo/a?", options: [{ id: "1", text: "Sí" }, { id: "2", text: "Moderadamente" }, { id: "3", text: "No" }] },
+  { id: "q8", type: "likert", isCounted: true, question: "Me cuesta expresar mis emociones", options: [{ id: "1", text: "Desacuerdo" }, { id: "2", text: "Un poco" }, { id: "3", text: "Neutral" }, { id: "4", text: "Un poco" }, { id: "5", text: "De acuerdo" }] },
+  { id: "q9", type: "likert", isCounted: true, question: "A menudo me resulta difícil tomar una decisión", options: [{ id: "1", text: "Desacuerdo" }, { id: "2", text: "Un poco" }, { id: "3", text: "Neutral" }, { id: "4", text: "Un poco" }, { id: "5", text: "De acuerdo" }] },
+  { id: "q10", type: "likert", isCounted: true, question: "Me cuesta perseguir ambiciones por miedo al error", options: [{ id: "1", text: "Desacuerdo" }, { id: "2", text: "Un poco" }, { id: "3", text: "Neutral" }, { id: "4", text: "Un poco" }, { id: "5", text: "De acuerdo" }] },
+  { id: "q11", type: "single", isCounted: true, question: "Tiendo a sentir inseguridad al hablar con los demás", options: [{ id: "1", text: "Sí", icon: "✓" }, { id: "2", text: "No", icon: "✕" }, { id: "3", text: "No sé", icon: "?" }] },
+  { id: "q12", type: "single", isCounted: true, question: "¿Priorizas las necesidades de los demás sobre las tuyas?", options: [{ id: "1", text: "A menudo" }, { id: "2", text: "A veces" }, { id: "3", text: "Nunca" }] },
+  { id: "q13", type: "multi", isCounted: true, question: "¿Aspectos que quieres abordar primero?", options: [{ id: "1", text: "Baja energía" }, { id: "2", text: "Preocupación" }, { id: "3", text: "Agotamiento" }, { id: "4", text: "Pensar demasiado" }, { id: "5", text: "Irritabilidad" }] },
+  { id: "q14", type: "multi", isCounted: true, question: "Hábitos a abandonar", options: [{ id: "1", text: "Llegar tarde" }, { id: "2", text: "Dudar de mí" }, { id: "3", text: "Redes sociales" }, { id: "4", text: "Dormir poco" }] },
+  { id: "q15", type: "multi", isCounted: true, question: "¿Con qué te gustaría comenzar?", options: [{ id: "1", text: "Dudar de mí" }, { id: "2", text: "Resiliencia" }, { id: "3", text: "Metas" }, { id: "4", text: "Confianza" }] },
+  { id: "sp2", type: "interstitial", isCounted: false, title: "Prácticas científicas", text: "Nuestros planes han sido estructurados por profesionales usando terapia cognitivo-conductual (TCC).", buttonText: "Continuar" },
+  { id: "q16", type: "single", isCounted: true, question: "¿Cuánto sabes sobre técnicas conductuales?", options: [{ id: "1", text: "Nada" }, { id: "2", text: "Poco" }, { id: "3", text: "Mucho" }] },
+  { id: "q17", type: "single", isCounted: true, question: "Fija tu objetivo diario", options: [{ id: "1", text: "5 min/día" }, { id: "2", text: "10 min/día" }, { id: "3", text: "15 min/día" }] },
+  { id: "email", type: "input", inputType: "email", isCounted: false, question: "Ingresa tu correo electrónico", description: "Para enviarte el resumen y el plan detallado", placeholder: "tu@email.com", buttonText: "Continuar" },
+  { id: "name", type: "input", inputType: "text", isCounted: false, question: "¿Cómo te llamas?", description: "Personalizaremos tus resultados.", placeholder: "Ej. María", buttonText: "Ver mis resultados" }
 ];

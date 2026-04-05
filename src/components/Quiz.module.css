@@ -322,3 +322,221 @@
   background: var(--primary-color);
   box-shadow: 0 0 10px rgba(46, 125, 50, 0.3);
 }
+
+/* --- V2 Additions --- */
+
+/* Multi Select state */
+.optionButton.selected {
+  border-color: var(--primary-color);
+  background-color: var(--primary-hover);
+  box-shadow: var(--shadow-hover);
+  position: relative;
+}
+
+.optionButton.selected::after {
+  content: '✓';
+  position: absolute;
+  right: 24px;
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Form Inputs */
+.inputField {
+  width: 100%;
+  padding: 20px 24px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  font-family: 'Inter', sans-serif;
+  margin-top: 10px;
+  margin-bottom: 24px;
+  transition: var(--transition);
+}
+
+.inputField:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+}
+
+.inputDescription {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Checkout Page Styles */
+.checkoutContainer {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px;
+}
+
+.timerBanner {
+  background-color: #ffebee;
+  color: #d32f2f;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.checkoutTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.checkoutSubtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.chartContainer {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+
+.chartRow {
+  margin-bottom: 15px;
+}
+
+.chartLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.chartBarBg {
+  width: 100%;
+  height: 12px;
+  background: var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.chartBarFill {
+  height: 100%;
+  background: var(--primary-color);
+  border-radius: 6px;
+}
+
+.pricingBox {
+  border: 2px solid var(--primary-color);
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--primary-hover);
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.discountBadge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #d32f2f;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 8px rgba(211, 47, 47, 0.3);
+}
+
+.priceHeader {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.priceDisplay {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.priceStrike {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  margin-left: 10px;
+}
+
+.fixedBottomBtn {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-color);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+}
+
+.checkoutBtn {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  font-size: 1.3rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 100px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(46, 125, 50, 0.4);
+  animation: pulse 2s infinite;
+}
+
+.testimonialCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.stars {
+  color: #FFB300;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.testimonialName {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.guaranteeBlock {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { quizQuestions } from "../data/quizQuestions";
 import QuestionCard from "./QuestionCard";
 import CalculatingScreen from "./CalculatingScreen";
+import CheckoutOffer from "./CheckoutOffer";
 import styles from "./Quiz.module.css";
 
 export default function QuizApp() {
@@ -11,8 +12,9 @@ export default function QuizApp() {
   const [answers, setAnswers] = useState({});
   const [isCalculating, setIsCalculating] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
+  const [userName, setUserName] = useState("");
 
-  // Hardcode offer link. Replace with actual final link.
+  // Hardcode offer link. Replace with actual Hotmart link.
   const FINAL_OFFER_URL = "https://checkout.hotmart.com/"; 
 
   const currentQuestion = quizQuestions[currentIndex];
@@ -23,7 +25,10 @@ export default function QuizApp() {
     .slice(0, currentIndex + 1)
     .filter(q => q.isCounted).length;
   
-  const progressPercentage = (currentCountedQuestions / totalCountedQuestions) * 100;
+  // Progress clamping (avoid 0 or >100)
+  const safeProgress = totalCountedQuestions > 0 
+      ? Math.max(0, Math.min(100, (currentCountedQuestions / totalCountedQuestions) * 100))
+      : 0;
 
   const navigateNext = () => {
     if (currentIndex < quizQuestions.length - 1) {
@@ -33,13 +38,23 @@ export default function QuizApp() {
     }
   };
 
-  const handleAnswer = (questionId, answerId) => {
-    setAnswers((prev) => ({ ...prev, [questionId]: answerId }));
+  const handleAnswer = (questionId, answer) => {
+    setAnswers((prev) => ({ ...prev, [questionId]: answer }));
     
-    // Smooth delay before next to allow user to see button active state
-    setTimeout(() => {
+    // Specifically intercept "name" input to personalize the final checkout
+    if (questionId === "name") {
+      setUserName(answer);
+    }
+
+    // For inputs and multi-selects, we do not delay as they are triggered by a "Continuar" button click
+    if (currentQuestion.type === "multi" || currentQuestion.type === "input") {
       navigateNext();
-    }, 400);
+    } else {
+      // Small delay to let the click animation finish before switching question
+      setTimeout(() => {
+        navigateNext();
+      }, 350); 
+    }
   };
 
   const handleContinue = () => {
@@ -55,16 +70,12 @@ export default function QuizApp() {
   const handleCalculationComplete = () => {
     setIsCalculating(false);
     setIsFinished(true);
-    // Directly redirect for seamless experience
-    window.location.href = FINAL_OFFER_URL;
   };
 
   if (isFinished) {
     return (
       <div className={styles.container}>
-        <div style={{ textAlign: "center", marginTop: "100px", opacity: 0 }} className="animate-fade-in">
-          <h2 style={{fontFamily: 'Playfair Display'}}>Redirigiendo a tus resultados...</h2>
-        </div>
+        <CheckoutOffer userName={userName} FINAL_OFFER_URL={FINAL_OFFER_URL} />
       </div>
     );
   }
@@ -77,6 +88,9 @@ export default function QuizApp() {
     );
   }
 
+  // Header Logic: Hide progress bar on interstitial and input pages to mimic Liven logic
+  const hideProgressBar = currentQuestion.type === "interstitial" || currentQuestion.type === "input";
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -88,17 +102,20 @@ export default function QuizApp() {
           ← Atrás
         </button>
         <span className={styles.logo}>liven</span>
-        <div className={styles.progressContainer}>
-          <span className={styles.progressText}>
-            {currentCountedQuestions} / {totalCountedQuestions}
-          </span>
-          <div className={styles.headerProgressBar}>
-            <div 
-              className={styles.headerProgressFill} 
-              style={{ width: `${progressPercentage}%` }} 
-            ></div>
+        
+        {!hideProgressBar && (
+          <div className={styles.progressContainer}>
+            <span className={styles.progressText}>
+              {currentCountedQuestions} / {totalCountedQuestions}
+            </span>
+            <div className={styles.headerProgressBar}>
+              <div 
+                className={styles.headerProgressFill} 
+                style={{ width: `${safeProgress}%` }} 
+              ></div>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <QuestionCard 
