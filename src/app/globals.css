@@ -1,14 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
 :root {
-  --background: #f5f5f1;
-  --text-primary: #1d1d1f;
-  --text-secondary: #86868b;
-  --primary-color: #4CAF50;
-  --primary-hover: #45a049;
+  --background: #fafaf8;  /* Liven style off-white */
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --primary-color: #2E7D32; /* Deep elegant green */
+  --primary-hover: #e8f5e9; /* Light green hover */
   --card-bg: #ffffff;
-  --border-color: #e0e0e0;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  --radius: 16px;
-  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --border-color: #eaeaea;
+  --shadow: 0px 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-hover: 0px 8px 24px rgba(0, 0, 0, 0.06);
+  --radius: 12px;
+  --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 * {
@@ -25,13 +28,24 @@ body {
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
 }
 
 /* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes slideUpFade {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(15px);
   }
   to {
     opacity: 1;
@@ -39,6 +53,16 @@ body {
   }
 }
 
-.animate-slide-up {
-  animation: slideUpFade 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+.animate-fade-in {
+  animation: slideUpFade 0.3s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.98); opacity: 0.8; }
+  50% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(0.98); opacity: 0.8; }
 }

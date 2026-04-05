@@ -14,7 +14,6 @@ export default function CalculatingScreen({ onComplete }) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
 
   useEffect(() => {
-    // Reveal a step every 1.5 seconds
     const interval = setInterval(() => {
       setCurrentStepIndex((prev) => {
         if (prev < steps.length) {
@@ -24,7 +23,6 @@ export default function CalculatingScreen({ onComplete }) {
       });
     }, 1500);
 
-    // After all steps + 1 sec, finish
     const totalTime = steps.length * 1500 + 1000;
     const timeout = setTimeout(() => {
       onComplete();
@@ -47,7 +45,7 @@ export default function CalculatingScreen({ onComplete }) {
           return (
             <div key={index} className={`${styles.checkItem} ${isActive ? styles.active : ""}`}>
               <div className={styles.checkIcon}>✓</div>
-              <span>{text}</span>
+              <span style={{ fontFamily: 'Inter, sans-serif' }}>{text}</span>
             </div>
           );
         })}
